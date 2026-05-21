@@ -1,0 +1,40 @@
+# Tiny terminal "glitch art" generator
+# Run with: python glitch.py
+
+import random
+import time
+import os
+
+CHARS = "█▓▒░@#%&*+=-:. "
+WIDTH = 80
+HEIGHT = 24
+
+def clear():
+    os.system("cls" if os.name == "nt" else "clear")
+
+def frame():
+    lines = []
+    for _ in range(HEIGHT):
+        line = "".join(
+            random.choice(CHARS)
+            for _ in range(WIDTH)
+        )
+        lines.append(line)
+    return "\n".join(lines)
+
+try:
+    while True:
+        clear()
+        print(frame())
+
+        # Occasionally inject weird text
+        if random.random() < 0.15:
+            print("\n>> SIGNAL LOST")
+        if random.random() < 0.08:
+            print(">> REALITY.EXE HAS STOPPED WORKING")
+
+        time.sleep(0.08)
+
+except KeyboardInterrupt:
+    clear()
+    print("glitch terminated")
